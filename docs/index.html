@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<title>Documentations || iSpeedTest - Internet Speed Test</title>		
+	<meta name="description" content="Explore the complete technical documentation for the iSpeedTest PWA. Learn how our app accurately measures download, upload, and latency, and discover the vanilla JavaScript and Service Worker architecture behind it. A guide for developers and curious users.">
+	<meta name="keywords" content="iSpeedTest documentation, how internet speed is measured, PWA speed test, speed test logic, PWA architecture, vanilla javascript speed test, Service Worker, Cache API, web performance, open source project, Mamedul Islam">
+	<link rel="canonical" href="https://mamedul.github.io/ispeedtest/docs" />
+
+	<meta property="og:type" content="article">
+	<meta property="article:author" content="Mamedul Islam">
+	<meta property="article:published_time" content="2025-08-18T01:50:56+00:00">
+	<meta property="og:url" content="https://mamedul.github.io/ispeedtest/docs">
+	<meta property="og:title" content="Inside iSpeedTest: A Technical Deep Dive">
+	<meta property="og:description" content="A deep dive into the technology behind iSpeedTest. See how our PWA accurately measures internet speed using modern web APIs. Open source and built with Vanilla JS.">
+	<meta property="og:image" content="https://mamedul.github.io/ispeedtest/wide-screenshot.png">
+
+	<meta property="twitter:card" content="summary_large_image">
+	<meta property="twitter:url" content="https://mamedul.github.io/ispeedtext/docs">
+	<meta property="twitter:title" content="Inside iSpeedTest: A Technical Deep Dive">
+	<meta property="twitter:description" content="A deep dive into the technology behind iSpeedTest. See how our PWA accurately measures internet speed using modern web APIs. Open source and built with Vanilla JS.">
+	<meta property="twitter:image" content="https://mamedul.github.io/ispeedtest/wide-screenshot.png">
+
+    <meta name="theme-color" content="#6366f1">
+	<!-- Icons -->
+    <link rel="shortcut" type="image/x-icon" href="../favicon.ico">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" sizes="16x16" href="../icon_16x16.png">
+
+	<!--<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">-->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css/github-markdown.min.css">
+	<link rel="stylesheet" href="./github-markdown.css">
+	<link rel="stylesheet" href="./styles.css">
+	<!-- Google analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-52459272-3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'UA-52459272-3');
+    </script>
+</head>
+
+<body class="markdown-body">
+	<!--[if lt IE 7]>
+        <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="https://www.google.com/chrome/">upgrade your browser</a> to improve your experience.</p>
+    <![endif]-->
+
+	<!-- Google analytics -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=UA-52459272-3" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe>
+    </noscript>
+
+	<main id="main" class="main menu-show">
+		<header id="header" class="header">
+			<div id="sidebar-toggle" class="sidebar-toggle-button" aria-label="Menu"><span></span><span></span><span></span></div>
+			<div id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+				<span class="icon sun">☀️</span>
+				<span class="icon moon">🌙</span>
+			</div>
+			<div id="title">iSpeedTest - Internet Speedtest</div>
+		</header>
+		<aside id="sidebar" class="sidebar">
+			<div class="sidebar-nav">
+				<ul>
+					<li>
+						<a class="section-link"
+							href="#%F0%9F%8C%90-broadband-speedtest---internet-speed-test-pwa"
+							title="🌐 Broadband SpeedTest - Internet Speed Test PWA">🌐 Internet SpeedTest - Internet
+							Speed Test PWA</a>
+					</li>
+					<ul>
+						<li>
+							<a class="section-link" href="#%F0%9F%9A%80-features" title="🚀 Features">🚀
+								Features</a>
+						</li>
+						<li>
+							<a class="section-link" href="#%F0%9F%96%BC%EF%B8%8F-app-preview"
+								title="🖼️ App Preview">🖼️ App Preview</a>
+						</li>
+						<li>
+							<a class="section-link" href="#%F0%9F%93%B2-how-to-use"
+								title="📲 How to Use">📲 How to Use</a>
+						</li>
+						<li>
+							<a class="section-link" href="#%F0%9F%94%A7-technology-stack"
+								title="🔧 Technology Stack">🔧 Technology Stack</a>
+						</li>
+						<li>
+							<a class="section-link" href="#%F0%9F%93%A6-installation-for-developers"
+								title="📦 Installation (for developers)">📦 Installation (for developers)</a>
+						</li>
+						<li>
+							<a class="section-link" href="#%F0%9F%91%A8%E2%80%8D%F0%9F%92%BB-author--hire-me"
+								title="👨‍💻 Author &amp; Hire Me">👨‍💻 Author &amp; Hire Me</a>
+						</li>
+						<li>
+							<a class="section-link" href="#%F0%9F%94%8D-seo-tags-summary"
+								title="🔍 SEO Tags Summary">🔍 SEO Tags Summary</a>
+						</li>
+						<li>
+							<a class="section-link" href="#%F0%9F%9B%A1%EF%B8%8F-license"
+								title="🛡️ License">🛡️ License</a>
+						</li>
+						<li>
+							<a class="section-link" href="#%E2%AD%90-show-your-support"
+								title="⭐ Show Your Support">⭐ Show Your Support</a>
+						</li>
+					</ul>
+				</ul>
+			</div>
+		</aside>
+		<section id="content" class="content">
+			<article id="markdown-section" class="markdown-section">
+				<h1 data-line="0" class="code-line" dir="auto" id="%F0%9F%8C%90-broadband-speedtest---internet-speed-test-pwa">🌐 Internet SpeedTest - Internet Speed Test PWA</h1>
+				<p data-line="1" class="code-line" dir="auto"><a href="https://github.com/mamedul/ispeedtest/blob/main/LICENSE" data-href="https://github.com/mamedul/ispeedtest/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="GitHub license" data-src="https://img.shields.io/badge/license-MIT-blue.svg" id="image-0" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-0&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/speedtest/README.md&quot;,&quot;imageSource&quot;:&quot;https://img.shields.io/badge/license-MIT-blue.svg&quot;}"></a> &nbsp;&nbsp; <a href="https://github.com/mamedul/ispeedtest/stargazers" data-href="https://github.com/mamedul/ispeedtest/stargazers"><img src="https://img.shields.io/github/stars/mamedul/ispeedtest?style=social" alt="GitHub stars" data-src="https://img.shields.io/github/stars/mamedul/ispeedtest?style=social" id="image-1" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-1&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/speedtest/README.md&quot;,&quot;imageSource&quot;:&quot;https://img.shields.io/github/stars/mamedul/ispeedtest?style=social&quot;}"></a> &nbsp;&nbsp; <a href="https://github.com/mamedul/ispeedtest/network/members" data-href="https://github.com/mamedul/ispeedtest/network/members"><img src="https://img.shields.io/github/forks/mamedul/ispeedtest?style=social" alt="GitHub forks" data-src="https://img.shields.io/github/forks/mamedul/ispeedtest?style=social" id="image-2" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-2&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/speedtest/README.md&quot;,&quot;imageSource&quot;:&quot;https://img.shields.io/github/forks/mamedul/ispeedtest?style=social&quot;}"></a> &nbsp;&nbsp; <a href="https://github.com/mamedul/ispeedtest/watchers" data-href="https://github.com/mamedul/ispeedtest/watchers"><img src="https://img.shields.io/github/watchers/mamedul/ispeedtest?style=social" alt="GitHub watchers" data-src="https://img.shields.io/github/watchers/mamedul/ispeedtest?style=social" id="image-3" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-3&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/speedtest/README.md&quot;,&quot;imageSource&quot;:&quot;https://img.shields.io/github/watchers/mamedul/ispeedtest?style=social&quot;}"></a> &nbsp;&nbsp; <a href="https://github.com/mamedul?tab=followers" data-href="https://github.com/mamedul?tab=followers"><img src="https://img.shields.io/github/followers/mamedul?style=social" alt="GitHub followers" data-src="https://img.shields.io/github/followers/mamedul?style=social" id="image-4" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-4&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/speedtest/README.md&quot;,&quot;imageSource&quot;:&quot;https://img.shields.io/github/followers/mamedul?style=social&quot;}"></a></p>
+				<p data-line="3" class="code-line" dir="auto"><a href="https://mamedul.github.io/ispeedtest" data-href="https://mamedul.github.io/ispeedtest"><img src="https://mamedul.github.io/ispeedtest/icon_96x96.png" alt="Internet Speed Test" data-src="https://mamedul.github.io/ispeedtest/icon_96x96.png" id="image-5" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-5&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/speedtest/README.md&quot;,&quot;imageSource&quot;:&quot;https://mamedul.github.io/ispeedtest/icon_96x96.png&quot;}"></a></p>
+				<p data-line="5" class="code-line" dir="auto"><strong>Internet SpeedTest</strong> is a blazing-fast Progressive Web App (PWA) that lets users test their internet speed directly from their browser — without downloading anything!</p>
+				<p data-line="7" class="code-line" dir="auto">Measure <strong>Download</strong>, <strong>Upload</strong>, <strong>Ping</strong>, and <strong>Jitter</strong> accurately using a lightweight, mobile-first app built with modern web technologies.</p>
+				<hr data-line="9" class="code-line" dir="auto">
+				<h2 data-line="11" class="code-line" dir="auto" id="%F0%9F%9A%80-features">🚀 Features</h2>
+				<ul data-line="13" class="code-line" dir="auto">
+					<li data-line="13" class="code-line" dir="auto">✅ Accurate <strong>Download/Upload</strong> speed measurement</li>
+					<li data-line="14" class="code-line" dir="auto">✅ Real-time <strong>Ping</strong> and <strong>Jitter</strong></li>
+					<li data-line="15" class="code-line" dir="auto">✅ No app install needed — works in the browser!</li>
+					<li data-line="16" class="code-line" dir="auto">✅ Fully <strong>offline-capable</strong> PWA</li>
+					<li data-line="17" class="code-line" dir="auto">✅ Optimized for <strong>mobile and desktop</strong></li>
+					<li data-line="18" class="code-line" dir="auto">✅ Add to home screen like a native app</li>
+					<li data-line="19" class="code-line" dir="auto">✅ Clean UI and responsive layout</li>
+					<li data-line="20" class="code-line" dir="auto">✅ Works with all networks: Wi-Fi, 4G/5G, broadband, fiber</li>
+				</ul>
+				<hr data-line="22" class="code-line" dir="auto">
+				<h2 data-line="24" class="code-line" dir="auto" id="%F0%9F%96%BC%EF%B8%8F-app-preview">🖼️ App Preview</h2>
+				<p data-line="26" class="code-line" dir="auto"><img src="https://mamedul.github.io/ispeedtest/wide-screenshot.png" alt="SpeedTest Web App" data-src="https://mamedul.github.io/ispeedtest/wide-screenshot.png" id="image-6" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-6&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/speedtest/README.md&quot;,&quot;imageSource&quot;:&quot;https://mamedul.github.io/ispeedtest/wide-screenshot.png&quot;}"></p>
+				<p data-line="28" class="code-line" dir="auto">Demo - <a href="https://mamedul.github.io/ispeedtest" data-href="https://mamedul.github.io/ispeedtest">https://mamedul.github.io/ispeedtest</a></p>
+				<hr data-line="30" class="code-line" dir="auto">
+				<h2 data-line="32" class="code-line" dir="auto" id="%F0%9F%93%B2-how-to-use">📲 How to Use</h2>
+				<ol data-line="34" class="code-line" dir="auto">
+					<li data-line="34" class="code-line" dir="auto">Open the website in any modern browser.</li>
+					<li data-line="35" class="code-line" dir="auto">Click "Start Test" to begin speed measurement.</li>
+					<li data-line="36" class="code-line" dir="auto">View your download, upload, ping, and jitter results in seconds.</li>
+				</ol>
+				<hr data-line="38" class="code-line" dir="auto">
+				<h2 data-line="40" class="code-line" dir="auto" id="%F0%9F%94%A7-technology-stack">🔧 Technology Stack</h2>
+				<ul data-line="42" class="code-line" dir="auto">
+					<li data-line="42" class="code-line" dir="auto">HTML5, CSS3, Vanilla JavaScript</li>
+					<li data-line="43" class="code-line" dir="auto">Service Worker + Cache API (for offline PWA)</li>
+					<li data-line="44" class="code-line" dir="auto">Custom-built speed test logic (third-party dependencies)</li>
+					<li data-line="45" class="code-line" dir="auto">Optimized for performance and low network overhead</li>
+				</ul>
+				<hr data-line="47" class="code-line" dir="auto">
+				<h2 data-line="49" class="code-line" dir="auto" id="%F0%9F%93%A6-installation-for-developers">📦 Installation (for developers)</h2>
+				<pre><code data-line="51" class="code-line language-bash" dir="auto">git <span class="hljs-built_in">clone</span> https://github.com/mamedul/ispeedtest.git
+<span class="hljs-built_in">cd</span> ispeedtest
+<span class="hljs-comment"># Just open index.html in your browser</span>
+				</code></pre>
+				<p data-line="56" class="code-line" dir="auto">Or download
+				<a href="https://github.com/mamedul/ispeedtest/archive/refs/heads/main.zip" data-href="https://github.com/mamedul/ispeedtest/archive/refs/heads/main.zip">https://github.com/mamedul/ispeedtest/archive/refs/heads/main.zip</a></p>
+				<p data-line="59" class="code-line" dir="auto">You can also deploy it to GitHub Pages, Netlify, Vercel, Firebase Hosting, etc.</p>
+				<hr data-line="61" class="code-line" dir="auto">
+				<h2 data-line="63" class="code-line" dir="auto" id="%F0%9F%91%A8%E2%80%8D%F0%9F%92%BB-author--hire-me">👨‍💻 Author &amp; Hire Me</h2>
+				<p data-line="64" class="code-line" dir="auto">Hi! I'm <a href="https://mamedul.github.io/" data-href="https://mamedul.github.io/">Mamedul Islam</a>, a passionate Web Developer who builds modern web applications, E-commerce, PWAs, and fast, static, dynamic, responsive websites. Specializing in WooCommerce, Wordpress, PHP, MySQL, and modern web development. Creating exceptional digital experiences since 2017.</p>
+				<h4 data-line="66" class="code-line" dir="auto" id="%F0%9F%93%AC-connect-with-me">📬 Connect With Me:</h4>
+				<ul data-line="67" class="code-line" dir="auto">
+					<li data-line="67" class="code-line" dir="auto"><a href="https://wa.me/8801847406830" data-href="https://wa.me/8801847406830">📱 WhatsApp</a></li>
+					<li data-line="68" class="code-line" dir="auto"><a href="https://www.fiverr.com/mamedul" data-href="https://www.fiverr.com/mamedul">💼 Fiverr Profile</a></li>
+					<li data-line="69" class="code-line" dir="auto"><a href="https://www.linkedin.com/in/mamedul/" data-href="https://www.linkedin.com/in/mamedul/">👔 LinkedIn</a></li>
+					<li data-line="70" class="code-line" dir="auto"><a href="https://github.com/mamedul" data-href="https://github.com/mamedul">💻 GitHub</a></li>
+					<li data-line="71" class="code-line" dir="auto"><a href="https://www.x.com/mamedul" data-href="https://www.x.com/mamedul">🐦 X (Twitter)</a></li>
+				</ul>
+				<p data-line="73" class="code-line" dir="auto">I'm open for <a href="https://www.fiverr.com/mamedul" data-href="https://www.fiverr.com/mamedul">freelance work</a>, Woocommerce, E-commerce, Wordpress, PWA development, speed test apps, Firebase projects, websocket, PHP, MySQL and more. <a href="https://wa.me/8801847406830" data-href="https://wa.me/8801847406830">Hire me</a> to bring your ideas to life with clean, modern code!</p>
+				<hr data-line="75" class="code-line" dir="auto">
+				<h2 data-line="77" class="code-line" dir="auto" id="%F0%9F%94%8D-seo-tags-summary">🔍 SEO Tags Summary</h2>
+				<p data-line="78" class="code-line" dir="auto">Keywords: internet speed test, broadband speed test, fast.com alternative, okla alternative, wifi speed, mobile data speed, PWA speed test</p>
+				<p data-line="80" class="code-line" dir="auto">Meta Description: Test your internet speed including download, upload, ping, and jitter. Lightweight PWA with offline support. Built by <a href="https://mamedul2.github.io/" data-href="https://mamedul2.github.io/">Mamedul</a>.</p>
+				<hr data-line="82" class="code-line" dir="auto">
+				<h3 data-line="84" class="code-line" dir="auto" id="%F0%9F%9B%A1%EF%B8%8F-license">🛡️ License</h3>
+				<p data-line="86" class="code-line" dir="auto">This project is open-source and available under the <a href="https://mit-license.org/" data-href="https://mit-license.org/">MIT License</a>.</p>
+				<p data-line="87" class="code-line" dir="auto">⭐ Don't forget to star this repo if you like it!</p>
+				<hr data-line="89" class="code-line" dir="auto">
+				<h2 data-line="91" class="code-line" dir="auto" id="%E2%AD%90-show-your-support">⭐ Show Your Support</h2>
+				<p data-line="93" class="code-line" dir="auto">If you find this extension useful, please consider giving it a star on GitHub! Your support helps motivate further development and improvements.</p>
+				<p data-line="96" class="code-line" dir="auto"><a href="https://github.com/mamedul/ispeedtest/stargazers" data-href="https://github.com/mamedul/ispeedtest/stargazers"><img src="https://img.shields.io/github/stars/mamedul/ispeedtest?style=for-the-badge" alt="GitHub stars" data-src="https://img.shields.io/github/stars/mamedul/ispeedtest?style=for-the-badge" id="image-7" data-vscode-context="{&quot;webviewSection&quot;:&quot;image&quot;,&quot;id&quot;:&quot;image-7&quot;,&quot;preventDefaultContextMenuItems&quot;:true,&quot;resource&quot;:&quot;file:///e%3A/Projects/PWA/speedtest/README.md&quot;,&quot;imageSource&quot;:&quot;https://img.shields.io/github/stars/mamedul/ispeedtest?style=for-the-badge&quot;}"></a></p>
+			</article>
+		</section>
+	</main>
+
+	<script src="./script.js"></script>
+	<div class="progress" style="opacity: 0; width: 0%;"></div>
+</body>
+</html>
