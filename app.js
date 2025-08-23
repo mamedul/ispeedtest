@@ -68,7 +68,56 @@
       this.darkThemeDetector = typeof window.matchMedia != 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false, addEventListener: function (e, c, u) { } };
       this.darkTheme = this.darkThemeDetector.matches
 
+      this.isPWA = function() {
+          const isStandaloneIOS = window.navigator.standalone === true; // iOS
+          const isStandalone = window.matchMedia('(display-mode: standalone)').matches; // others
+          return isStandalone || isStandaloneIOS;
+      }
+
+      this.notifierContainer = null
+
       this.init()
+    }
+
+    showNotifier(message, type, duration) {
+        if (!this.notifierContainer) {
+            this.notifierContainer = document.createElement('div');
+            this.notifierContainer.className = 'notifier-container';
+            document.body.appendChild(this.notifierContainer);
+        }
+
+        // SVG Icons for success and error states
+        var icons = {
+            success: '<svg class="notifier-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>',
+            error: '<svg class="notifier-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>'
+        };
+
+        var notifier = document.createElement('div');
+        var notifierType = (type === 'success' || type === 'error') ? type : 'success';
+        
+        notifier.className = 'notifier ' + notifierType;
+        notifier.innerHTML = icons[notifierType] + '<span>' + message + '</span>';
+
+        this.notifierContainer.appendChild(notifier);
+
+        // Trigger the show animation
+        setTimeout(function() {
+            notifier.classList.add('show');
+        }, 10); // Small delay to allow CSS transition
+
+        // Set timeout to hide and remove the notifier
+        var hideTimeout = duration || 3000;
+        setTimeout(function() {
+            notifier.classList.remove('show');
+            notifier.classList.add('hide');
+            
+            // Remove the element from DOM after transition ends
+            setTimeout(function() {
+                if (notifier.parentNode) {
+                    notifier.parentNode.removeChild(notifier);
+                }
+            }, 500); // Should match CSS transition duration
+        }, hideTimeout);
     }
 
     async init() {
@@ -227,8 +276,45 @@
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker
           .register("/sw.js")
-          .then((registration) => {
+          .then(async(registration) => {
             console.log("SW registered:", registration)
+
+            // Wait until this page is controlled by a SW
+            await new Promise(resolve => {
+              if (navigator.serviceWorker.controller) {
+                resolve();
+              } else {
+                navigator.serviceWorker.addEventListener('controllerchange', () => resolve(), { once: true });
+              }
+            });
+
+            navigator.serviceWorker.addEventListener('message', (event) => { console.log(event);
+              if (event.data && event.data.type === 'UPDATE_AVAILABLE' && event.data.version) {
+                this.showNotifier('Update available. New version: '+event.data.version, 'success', 1500);
+              }
+              if (event.data && event.data.type === 'FORCE_RELOAD') {
+                if(this.isPWA()){
+                  this.showNotifier('Please exit the app & then re-open to update', 'success', 6000);
+                }else{
+                  this.showNotifier('Please reload/refresh the tab to update', 'success', 6000);
+                }
+              }
+            });
+            
+            navigator.serviceWorker.controller.postMessage({
+                type: 'CHECK_VERSION'
+            });
+
+            if (navigator.storage && navigator.storage.persist) {
+              navigator.storage.persist().then(function(granted){
+                if (granted) {
+                  console.log("Storage will not be cleared except by user action");
+                } else {
+                  console.log("Storage may be cleared by the browser under pressure");
+                }
+              });
+            }
+
           })
           .catch((error) => {
             console.log("SW registration failed:", error)
@@ -1054,7 +1140,7 @@ ${this.testResults.location ? `Location: ${this.testResults.location}` : ""}`
 
       // Browser notification
       if (!this.winFocused && "Notification" in window && Notification.permission === "granted") {
-        new Notification("Broadband SpeedTest", {
+        new Notification("Internet SpeedTest", {
           body: message,
           icon: "./icon_192x192.png",
         })

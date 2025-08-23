@@ -1,6 +1,6 @@
 (function(){
 
-const CACHE_NAME = "broadband-speedtest-v1"
+const CACHE_NAME = "Internet-speedtest-v1"
 const STATIC_CACHE_URLS = [
   "./",
   "./index.html",
@@ -56,7 +56,16 @@ self.addEventListener("fetch", (event) => {
           return response
         }
 
-        return fetch(event.request).then((response) => {
+        // Determine if request is same-origin
+        const requestUrl = new URL(event.request.url);
+        const sameOrigin = requestUrl.origin === self.location.origin;
+
+        // If not same-origin, use no-cors mode
+        const fetchRequest = sameOrigin
+          ? event.request
+          : new Request(event.request, { mode: 'no-cors' });
+
+        return fetch(fetchRequest).then((response) => {
           // Check if we received a valid response
           if (!response || response.status !== 200 || response.type !== "basic") {
             return response
@@ -109,6 +118,39 @@ async function doBackgroundSync() {
   console.log("Background sync triggered")
 }
 
+// PWA Version Check Logic
+self.addEventListener('message', async function (event) {
+  if (event.data && event.data.type === 'CHECK_VERSION') {
+    try {
+      // Get the cached manifest
+      const currentManifestResponse = await caches.match('./manifest.json');
+      const currentManifest = currentManifestResponse ? await currentManifestResponse.json() : null;
+
+      // Fetch the latest manifest
+      const newManifestRes = await fetch('./manifest.json', { cache: 'no-cache' });
+      const newManifest = await newManifestRes.json();
+
+      if (currentManifest && newManifest && currentManifest.version !== newManifest.version) {
+        console.log('New PWA version detected. Notifying client.');
+
+        // Notify the page
+        event.source.postMessage({ "type": 'UPDATE_AVAILABLE', "version": newManifest.version, "oldVersion": currentManifest.version });
+
+        // Delete all caches
+        const cacheNames = await caches.keys();
+        await Promise.all(cacheNames.map(function (name) { caches.delete(name); }));
+
+        // Optionally, trigger the clients to reload
+        const allClients = await self.clients.matchAll({ includeUncontrolled: true });
+        allClients.forEach(function (client) { client.postMessage({ type: 'FORCE_RELOAD' }); });
+      }
+    } catch (error) {
+      console.error('Failed to check for new version:', error);
+    }
+  }
+});
+
+
 // Push notifications
 self.addEventListener("push", (event) => {
   const options = {
@@ -134,7 +176,7 @@ self.addEventListener("push", (event) => {
     ],
   }
 
-  event.waitUntil(self.registration.showNotification("Broadband SpeedTest", options))
+  event.waitUntil(self.registration.showNotification("Internet SpeedTest", options))
 })
 
 // Notification click handling
